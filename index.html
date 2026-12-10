@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13294b">
+  <title>GradSAC Table Tennis Cup</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="bar"><div class="wrap masthead">
+    <a class="brand" href="./"><span class="mark">I</span><span>GradSAC<small>ILLINOIS ECE</small></span></a>
+    <button class="outline" id="open-admin">Admin access <span aria-hidden="true">↗</span></button>
+  </div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy"><p class="eyebrow">ILLINOIS ECE / INTER-BUILDING TOURNAMENT</p>
+      <h1 id="title">Table Tennis<br><em>Cup.</em></h1>
+      <p>Doubles teams represent their buildings. Qualifying partners split into singles to play for the title.</p></div>
+      <div class="court" aria-hidden="true"><div class="table"><i></i></div><div class="ball"></div></div>
+    </section>
+    <section class="tournament" aria-labelledby="bracket-title">
+      <div class="section-head"><div><p class="eyebrow">TOURNAMENT DRAW</p><h2 id="bracket-title">The bracket</h2></div><p id="connection" role="status"></p></div>
+      <div class="summary"><div><span>Doubles teams</span><strong id="team-count">0</strong></div><div><span>Results recorded</span><strong id="result-count">0</strong></div><div><span>Champion</span><strong id="champion">Pending</strong></div></div>
+      <div class="switch" role="group" aria-label="Bracket stage"><button id="doubles" aria-pressed="true">Doubles</button><button id="singles" aria-pressed="false">Singles</button></div>
+      <p id="stage-note"></p>
+      <div id="bracket" class="bracket" role="region" aria-label="Tournament bracket" tabindex="0"></div>
+    </section>
+  </main>
+  <footer class="wrap">GradSAC <span>University of Illinois Urbana-Champaign</span></footer>
+  <dialog id="admin" aria-labelledby="admin-title">
+    <div class="dialog-head"><h2 id="admin-title">Tournament admin</h2><form method="dialog"><button aria-label="Close admin">✕</button></form></div>
+    <p id="admin-note" role="status"></p>
+    <button id="sign-in" hidden>Sign in with Google</button>
+    <button id="practice" hidden>Try local demo</button>
+    <section id="editor" hidden>
+      <div class="editor-head"><p id="editor-mode"></p><button id="sign-out" class="outline">Sign out</button></div>
+      <h3>Teams and seeding</h3>
+      <form id="team-form">
+        <label>Player 1<input name="first" required maxlength="70"></label>
+        <label>Player 2<input name="second" required maxlength="70"></label>
+        <label>Building<input name="building" required maxlength="70" placeholder="e.g. ECEB"></label>
+        <button id="team-submit">Add team</button><button id="team-cancel" type="button" hidden>Cancel edit</button>
+      </form>
+      <ol id="roster"></ol>
+      <h3>Match results</h3>
+      <p>Choose a winner to advance them. Correcting a result clears any downstream results whose players change.</p>
+      <div id="results"></div>
+    </section>
+  </dialog>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

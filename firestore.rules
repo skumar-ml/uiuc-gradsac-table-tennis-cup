@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tournaments/gradsac-cup {
+      allow get: if true;
+      allow create, update: if request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && request.resource.data.keys().hasOnly(['teams', 'results', 'revision'])
+        && request.resource.data.teams is list
+        && request.resource.data.teams.size() <= 16
+        && request.resource.data.results is map
+        && request.resource.data.revision is int;
+    }
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
