@@ -1,3 +1,6 @@
+const singleGame = 'One game to 11';
+const bestOfThree = 'Best of 3 games to 11';
+
 function round(slots, key, results) {
   const matches = [];
   for (let index = 0; index < slots.length; index += 2) {
@@ -34,11 +37,11 @@ export function build({ teams, results }) {
   const size = teams.length > 8 ? 16 : teams.length > 4 ? 8 : 4;
   const namedTeams = teams.map(team => ({ ...team, name: team.players.join(' / ') }));
   const first = round(seeded(namedTeams, size), 'd1', results);
-  const doubles = [{ name: size === 16 ? 'Round of 16' : size === 8 ? 'Qualifiers' : 'Opening draw', matches: first }];
+  const doubles = [{ name: size === 16 ? 'Round of 16' : size === 8 ? 'Qualifiers' : 'Opening draw', format: singleGame, matches: first }];
   let qualifiers = first.map(match => match.next);
   if (size === 16) {
     const second = round(qualifiers, 'd2', results);
-    doubles.push({ name: 'Quarterfinals', matches: second });
+    doubles.push({ name: 'Quarterfinals', format: singleGame, matches: second });
     qualifiers = second.map(match => match.next);
   } else if (size === 4) {
     // Smaller fields send each entered team straight into singles.
@@ -54,9 +57,9 @@ export function build({ teams, results }) {
   const semi = round(quarter.map(match => match.next), 's2', results);
   const final = round(semi.map(match => match.next), 's3', results);
   const singles = [
-    { name: 'Quarterfinals', matches: quarter },
-    { name: 'Semifinals', matches: semi },
-    { name: 'Final', matches: final }
+    { name: 'Quarterfinals', format: singleGame, matches: quarter },
+    { name: 'Semifinals', format: bestOfThree, matches: semi },
+    { name: 'Final', format: bestOfThree, matches: final }
   ];
   return { doubles, singles, champion: final[0].winner, matches: [...doubles, ...singles].flatMap(stage => stage.matches) };
 }

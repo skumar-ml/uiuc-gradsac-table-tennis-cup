@@ -57,9 +57,10 @@ function render() {
     ? bracket.champion.name + ' · ' + bracket.champion.building : 'Pending';
   $('doubles').setAttribute('aria-pressed', stage === 'doubles');
   $('singles').setAttribute('aria-pressed', stage === 'singles');
-  $('stage-note').textContent = stage === 'doubles'
+  $('stage-note').textContent = (stage === 'doubles'
     ? 'Qualifying teams advance both players to the singles bracket.'
-    : 'Former doubles partners play each other in the singles quarterfinals.';
+    : 'Former doubles partners play each other in the singles quarterfinals.')
+    + ' Win by two in every game.';
   const board = $('bracket');
   board.replaceChildren();
   if (!state.teams.length || !bracket[stage].length) {
@@ -67,10 +68,10 @@ function render() {
       ? 'For four teams or fewer, all players advance directly to singles.'
       : 'The bracket will appear when teams are added.', 'empty'));
   } else {
-    for (const { name, matches } of bracket[stage]) {
+    for (const { name, format, matches } of bracket[stage]) {
       const column = element('section', '', 'round');
       const list = element('div', '', 'matches');
-      column.append(element('h3', name), list);
+      column.append(element('h3', name), element('p', format, 'round-format'), list);
       for (const match of matches) {
         const card = element('article', '', 'match');
         card.append(element('small', match.id.toUpperCase() + (match.winner && !match.ready ? ' · BYE' : '')));
