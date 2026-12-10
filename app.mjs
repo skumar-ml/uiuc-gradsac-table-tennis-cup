@@ -3,6 +3,23 @@ import { initialState } from './roster.mjs';
 import { firebaseConfig } from './firebase-config.mjs';
 
 const $ = id => document.getElementById(id);
+const themeToggle = $('theme-toggle');
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+const syncThemeToggle = () => {
+  const dark = (document.documentElement.dataset.theme ?? (systemTheme.matches ? 'dark' : 'light')) === 'dark';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+};
+themeToggle.addEventListener('click', () => {
+  const theme = themeToggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem('gradsac-theme', theme);
+  } catch {}
+  syncThemeToggle();
+});
+systemTheme.addEventListener('change', syncThemeToggle);
+syncThemeToggle();
+
 const admin = $('admin');
 const form = $('team-form');
 const demoKey = 'gradsac-cup-local-demo';
@@ -59,7 +76,7 @@ function render() {
         card.append(element('small', match.id.toUpperCase() + (match.winner && !match.ready ? ' · BYE' : '')));
         match.pair.forEach(entry => {
           const row = element('div', entry?.name ?? (entry === null ? 'Bye' : 'Awaiting winner'),
-            entry?.id && entry.id === match.winner?.id ? 'entry winner' : 'entry');
+            entry?.id && entry.id === match.winner?.id ? 'entry winner' : entry === undefined ? 'entry awaiting' : 'entry');
           if (entry) row.append(element('span', entry.building));
           card.append(row);
         });
