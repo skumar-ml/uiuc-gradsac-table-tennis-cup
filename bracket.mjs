@@ -49,8 +49,7 @@ export function build({ teams, results }) {
   const player = (team, index) => team && ({
     id: team.id + '-' + index, name: team.players[index], building: team.building
   });
-  const singleSlots = [0, 3, 1, 2].map(index => player(qualifiers[index], 0))
-    .concat([2, 1, 3, 0].map(index => player(qualifiers[index], 1)));
+  const singleSlots = qualifiers.flatMap(team => [player(team, 0), player(team, 1)]);
   const quarter = round(singleSlots, 's1', results);
   const semi = round(quarter.map(match => match.next), 's2', results);
   const final = round(semi.map(match => match.next), 's3', results);

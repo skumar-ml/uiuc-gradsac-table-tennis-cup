@@ -59,7 +59,7 @@ function render() {
   $('singles').setAttribute('aria-pressed', stage === 'singles');
   $('stage-note').textContent = stage === 'doubles'
     ? 'Qualifying teams advance both players to the singles bracket.'
-    : 'Former doubles partners start on opposite sides of the draw.';
+    : 'Former doubles partners play each other in the singles quarterfinals.';
   const board = $('bracket');
   board.replaceChildren();
   if (!state.teams.length || !bracket[stage].length) {

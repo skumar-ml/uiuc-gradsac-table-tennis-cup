@@ -6,7 +6,7 @@ A single-page GitHub Pages site. Spectators can switch between doubles and singl
 
 Run `python3 -m http.server 3000` in this folder. Open the page and choose **Admin access → Try local demo**. Demo data stays in that browser. The initial 11-team roster is preloaded.
 
-The draw supports up to 16 two-player teams. With 9–16 teams there are two doubles rounds. With 5–8 teams there is one doubles round. With 1–4 teams players advance directly to singles. Byes advance automatically, and former partners occupy opposite halves of the singles draw. The singles champion's building is shown with their name.
+The draw supports up to 16 two-player teams. With 9–16 teams there are two doubles rounds. With 5–8 teams there is one doubles round. With 1–4 teams players advance directly to singles. Byes advance automatically. Each qualifying team supplies both players for one singles quarterfinal. The singles champion's building is shown with their name.
 
 ## Publish on GitHub Pages
 
