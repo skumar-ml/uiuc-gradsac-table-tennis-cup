@@ -1,5 +1,3 @@
-export const empty = () => ({ teams: [], results: {} });
-
 function round(slots, key, results) {
   const matches = [];
   for (let index = 0; index < slots.length; index += 2) {
@@ -24,6 +22,10 @@ function seeded(teams, size) {
   while (order.length < size) {
     const sum = order.length * 2 + 1;
     order = order.flatMap(seed => [seed, sum - seed]);
+  }
+  if (teams.length === 11) {
+    // Give CSL a full quadrant, with the other play-in in the mixed quadrant.
+    order = [8, 9, 10, 11, 1, 16, 6, 15, 2, 14, 5, 13, 3, 12, 4, 7];
   }
   return order.map(seed => teams[seed - 1] ?? null);
 }

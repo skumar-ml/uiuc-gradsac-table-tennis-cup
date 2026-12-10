@@ -1,11 +1,12 @@
-import { build, empty, update } from './bracket.mjs';
+import { build, update } from './bracket.mjs';
+import { initialState } from './roster.mjs';
 import { firebaseConfig } from './firebase-config.mjs';
 
 const $ = id => document.getElementById(id);
 const admin = $('admin');
 const form = $('team-form');
 const demoKey = 'gradsac-cup-local-demo';
-let state = empty();
+let state = initialState();
 let stage = 'doubles';
 let editing;
 let demo = false;
@@ -201,19 +202,19 @@ for (const tab of ['doubles', 'singles']) {
 }
 $('practice').addEventListener('click', () => {
   try {
-    state = JSON.parse(localStorage.getItem(demoKey)) ?? empty();
+    state = JSON.parse(localStorage.getItem(demoKey)) ?? initialState();
   } catch {
-    state = empty();
+    state = initialState();
   }
   demo = true;
   $('connection').textContent = 'Local demo';
-  $('admin-note').textContent = 'Add teams to try seeding and winner selection.';
+  $('admin-note').textContent = 'Try editing the roster, seeding, or match winners.';
   render();
 });
 $('sign-out').addEventListener('click', async () => {
   if (demo) {
     demo = false;
-    state = empty();
+    state = initialState();
     $('connection').textContent = 'Awaiting setup';
     $('admin-note').textContent = 'Set up Firebase to publish shared results.';
     edit();
@@ -250,7 +251,7 @@ async function connect() {
     backend = { auth, db, ref, authSDK, firestore };
     firestore.onSnapshot(ref, { includeMetadataChanges: true }, snapshot => {
       connected = !snapshot.metadata.fromCache;
-      state = snapshot.data() ?? empty();
+      state = snapshot.data() ?? initialState();
       $('connection').textContent = connected ? 'Live bracket' : 'Connecting to live bracket…';
       render();
     }, error => {
